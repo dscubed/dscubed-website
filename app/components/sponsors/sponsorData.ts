@@ -52,6 +52,12 @@ export const partners: Sponsor[] = [
     image: "/sponsors/logos/kbox.svg",
     link: "https://kbox.com.au/",
   },
+  {
+    name: "Tradermath",
+    category: "Trading education",
+    image: "/sponsors/logos/tradermath.svg",
+    link: "https://www.tradermath.org/",
+  },
 ];
 
 export const past = [
