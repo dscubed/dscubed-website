@@ -119,11 +119,15 @@ export default function Visualiser({ vocab, onLoaded, isFullyRevealed = false }:
     >
       <ambientLight intensity={1} />
 
+      {/* Background glow stays put while the graph spins in front of it */}
+      <group position={[dynamicXOffset, dynamicYOffset, dynamicZOffset]}>
+        <SpaceGlows />
+      </group>
+
       <group
         ref={groupRef}
         position={[dynamicXOffset, dynamicYOffset, dynamicZOffset]}
       >
-        <SpaceGlows />
         <SpaceDust />
 
         {/* Neural-network web that morphs into the DSCubed logo when turned */}
