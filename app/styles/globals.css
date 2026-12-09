@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* recruitment_2027/ is a separate SvelteKit app; keep it out of the main site's class scanning. */
+@source not "../../recruitment_2027";
 @plugin "tailwindcss-animate";
 
 /* Animated Gradient for Hero Visualiser bg */
