@@ -118,6 +118,9 @@ export default function Navbar({
             <Link className="my-auto" href="/sponsors">
               Sponsors
             </Link>
+            <Link className="my-auto" href="https://recruitment.dscubed.org.au/">
+              Recruitment
+            </Link>
             <Link
               className="my-auto px-4 py-2 bg-foreground text-background rounded-full"
               href="https://umsu.unimelb.edu.au/buddy-up/clubs/clubs-listing/join/dscubed/"
@@ -189,6 +192,9 @@ export default function Navbar({
           </Link>
           <Link className="p-4 border-b border-border" href="/sponsors">
             Sponsors
+          </Link>
+          <Link className="p-4 border-b border-border" href="https://recruitment.dscubed.org.au/">
+            Recruitment
           </Link>
           <Link
             className="p-4 border-b border-border"
