@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { subscribeTitlePhase, type TitlePhase } from "./heroSync";
 
 // "Data Science Student Society" condenses into DS³ and unfolds again.
 // Every glyph is measured in both layouts and animated between them (FLIP), so
@@ -10,12 +11,6 @@ import { motion, useReducedMotion } from "framer-motion";
 const WORDS = ["Data", "Science", "Student", "Society"];
 
 type Phase = 0 | 1 | 2; // 0 full name, 1 initials highlighted, 2 DS³
-const TIMELINE: { phase: Phase; ms: number }[] = [
-  { phase: 0, ms: 4200 },
-  { phase: 1, ms: 1100 },
-  { phase: 2, ms: 3600 },
-  { phase: 1, ms: 1100 },
-];
 
 const EASE = [0.76, 0, 0.24, 1] as const; // smooth in-out, quick through the middle
 const MOVE = 0.95; // seconds for glyphs to travel
@@ -27,7 +22,7 @@ type Measure = { full: Box[][]; D: Box; S: Box; three: Box };
 
 export default function HeroTitle({ active, className = "" }: { active: boolean; className?: string }) {
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(0);
+  const [sync, setSync] = useState<TitlePhase>({ phase: 0, unfolding: false });
   const [m, setM] = useState<Measure | null>(null);
   const root = useRef<HTMLHeadingElement>(null);
   const fullRefs = useRef<(HTMLSpanElement | null)[][]>(WORDS.map(() => []));
@@ -59,15 +54,12 @@ export default function HeroTitle({ active, className = "" }: { active: boolean;
     return () => ro.disconnect();
   }, [measure]);
 
-  useEffect(() => {
-    if (!active || reduce) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % TIMELINE.length), TIMELINE[step].ms);
-    return () => clearTimeout(t);
-  }, [active, reduce, step]);
+  // Driven by the hero graph's clock (see heroSync).
+  useEffect(() => subscribeTitlePhase(setSync), []);
 
-  const phase: Phase = reduce ? 0 : TIMELINE[step].phase;
+  const phase: Phase = reduce || !active ? 0 : sync.phase;
   const condensing = phase === 2;
-  const unfolding = step === 3; // highlight phase straight after DS³
+  const unfolding = !reduce && active && sync.unfolding;
 
   // Glyph target for the current phase, relative to its place in the full name.
   const target = (wi: number, ci: number) => {

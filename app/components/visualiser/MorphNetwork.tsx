@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import WordPoint from "./WordPointFront";
+import { setTitlePhase } from "@/app/components/home/heroSync";
 
 type Vec3 = [number, number, number];
 
@@ -202,6 +203,19 @@ type Frame = {
   cubeTime: number; // seconds of cube spin so far
 };
 
+// Title phase on the same clock: highlight just before the cubes turn,
+// condense into DS³ as they become the logo, unfold as it breaks apart.
+const LOGO_START = HOLD.net + T_NET_CUBE + HOLD.cube;
+const NET_START = LOGO_START + T_CUBE_LOGO + HOLD.logo;
+function titleAt(t: number) {
+  const u = t % CYCLE;
+  if (u < LOGO_START - 1.0) return { phase: 0 as const, unfolding: false };
+  if (u < LOGO_START + 0.5) return { phase: 1 as const, unfolding: false };
+  if (u < NET_START) return { phase: 2 as const, unfolding: false };
+  if (u < NET_START + T_LOGO_NET * 0.7) return { phase: 1 as const, unfolding: true };
+  return { phase: 0 as const, unfolding: false };
+}
+
 function frameAt(t: number): Frame {
   let u = t % CYCLE;
   const f: Frame = { wNet: 0, wCube: 0, wLogo: 0, iso: 0, face: 0, cubeTime: 0 };
@@ -304,6 +318,7 @@ export default function MorphNetwork({
     }
     const draw = Math.min(1, elapsed.current / DRAW_DURATION);
     const fr = frameAt(Math.max(0, elapsed.current - DRAW_DURATION));
+    if (started && elapsed.current > DRAW_DURATION) setTitlePhase(titleAt(elapsed.current - DRAW_DURATION));
     const { q, desired, spin, cube, v } = parts.tmp;
 
     // Turn the whole shape to face the viewer as the logo forms. Eased in world
