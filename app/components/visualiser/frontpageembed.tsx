@@ -41,7 +41,7 @@ export default function FrontPageEmbed() {
                 <motion.div {...fadeUp(0.1, isFullyRevealed)}>
                   <HeroTitle
                     active={isFullyRevealed}
-                    className="text-5xl xs:text-4xl font-display leading-tight xs:min-h-[2.5em]"
+                    className="text-[6rem] lg:text-[4.75rem] sm:text-[4rem] xs:text-[3.25rem] font-display font-medium leading-[1.02]"
                   />
                 </motion.div>
                 <motion.p

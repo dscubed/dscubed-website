@@ -19,6 +19,8 @@ const TIMELINE: { phase: Phase; ms: number }[] = [
 
 const EASE = [0.76, 0, 0.24, 1] as const; // smooth in-out, quick through the middle
 const MOVE = 0.95; // seconds for glyphs to travel
+// DS³ is drawn this many times the heading size, so it fills the two lines.
+const COND = 1.85;
 
 type Box = { x: number; y: number; h: number };
 type Measure = { full: Box[][]; D: Box; S: Box; three: Box };
@@ -88,13 +90,13 @@ export default function HeroTitle({ active, className = "" }: { active: boolean;
       return {
         x: home.x + (from.x - init.x) * 0.15 - from.x,
         y: home.y - from.y,
-        scale: wi >= 2 ? 0.55 : 1,
+        scale: home.h / from.h,
         opacity: 0,
         filter: "blur(6px)",
       };
     }
     const to = wi === 0 ? m.D : wi === 1 ? m.S : m.three;
-    const scale = wi >= 2 ? to.h / from.h : 1;
+    const scale = to.h / from.h;
     return {
       x: to.x - from.x,
       y: to.y - from.y,
@@ -131,13 +133,17 @@ export default function HeroTitle({ active, className = "" }: { active: boolean;
                 {c}
               </span>
             ))}
-            {wi < WORDS.length - 1 ? " " : ""}
+            {wi === 1 ? <br /> : wi < WORDS.length - 1 ? " " : ""}
           </span>
         ))}
       </span>
 
       {/* Condensed layout, measured only. */}
-      <span aria-hidden className="invisible absolute left-0 top-0 whitespace-nowrap">
+      <span
+        aria-hidden
+        className="invisible absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap"
+        style={{ fontSize: `${COND}em` }}
+      >
         <span ref={(el) => { condRefs.current[0] = el; }}>D</span>
         <span ref={(el) => { condRefs.current[1] = el; }}>S</span>
         <sup ref={(el) => { condRefs.current[2] = el; }} className="text-[0.55em] align-[0.75em]">3</sup>
@@ -166,8 +172,8 @@ export default function HeroTitle({ active, className = "" }: { active: boolean;
           )}
           {/* The ³ resolves where the two S's land. */}
           <motion.span
-            className="absolute text-[0.55em]"
-            style={{ left: m.three.x, top: m.three.y, transformOrigin: "0 100%" }}
+            className="absolute"
+            style={{ left: m.three.x, top: m.three.y, fontSize: `${0.55 * COND}em`, transformOrigin: "0 100%" }}
             initial={false}
             animate={
               condensing
