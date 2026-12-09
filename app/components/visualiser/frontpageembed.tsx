@@ -28,7 +28,7 @@ export default function FrontPageEmbed() {
   const { setLoaded, isFullyRevealed } = useHomeLoader();
 
   return (
-    <div className="relative w-full shadow-[0_100px_100px_-50px_rgba(35,40,80,1)] border-b-2 border-b-[rgb(57,64,90)]">
+    <div className="relative w-full shadow-[0_100px_100px_-50px_rgba(32,28,78,1)] border-b-2 border-b-[rgb(60,56,100)]">
       {/* Background color */}
       <div className="absolute inset-0 w-full h-full bg-[#12121d]"></div>
 

@@ -108,14 +108,14 @@ const fragmentShader = `
 // ─── Gradient config ──────────────────────────────────────────────────────────
 
 const LAYERS = [
-  { hsl: [257 / 360, 0.91, 0.27], alpha: 0.35, size: 1.1 }, // Deep Purple
-  { hsl: [212 / 360, 0.85, 0.42], alpha: 0.4, size: 1.4 }, // Bright Blue
-  { hsl: [224 / 360, 0.72, 0.36], alpha: 0.5, size: 1.2 }, // Mid Blue
-  { hsl: [248 / 360, 0.52, 0.24], alpha: 1.0, size: 1.0 }, // Dark Purple
-  { hsl: [212 / 360, 0.85, 0.42], alpha: 0.15, size: 1.3 }, // Bright Blue (faint, toned down)
-  { hsl: [227 / 360, 0.45, 0.7], alpha: 0.2, size: 1.1 }, // Soft Pastel Blue (mellow)
-  { hsl: [166 / 360, 0.71, 0.6], alpha: 0.32, size: 0.9 }, // Teal
-  { hsl: [219 / 360, 0.83, 0.23], alpha: 0.59, size: 1.0 }, // Dark Blue
+  { hsl: [252 / 360, 0.75, 0.22], alpha: 0.35, size: 1.1 }, // Deep Indigo-Purple
+  { hsl: [248 / 360, 0.65, 0.32], alpha: 0.4, size: 1.4 }, // Indigo
+  { hsl: [242 / 360, 0.6, 0.27], alpha: 0.5, size: 1.2 }, // Blue-Indigo
+  { hsl: [250 / 360, 0.55, 0.17], alpha: 1.0, size: 1.0 }, // Dark Indigo
+  { hsl: [258 / 360, 0.6, 0.32], alpha: 0.15, size: 1.3 }, // Violet (faint)
+  { hsl: [240 / 360, 0.4, 0.55], alpha: 0.12, size: 1.1 }, // Soft Periwinkle
+  { hsl: [265 / 360, 0.45, 0.35], alpha: 0.18, size: 0.9 }, // Muted Plum
+  { hsl: [236 / 360, 0.7, 0.16], alpha: 0.59, size: 1.0 }, // Deep Navy
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import useRotation from "@/app/hooks/useRotation";
-import WordPoint from "./WordPointFront";
+import MorphNetwork from "./MorphNetwork";
 import SpaceDust from "./SpaceDust";
 import SpaceGlows from "./SpaceGlows";
 
@@ -14,110 +14,6 @@ interface Props {
   embeddings: number[][] | null;
   onLoaded?: () => void;
   isFullyRevealed?: boolean;
-}
-
-interface LineData {
-  start: [number, number, number];
-  end: [number, number, number];
-  length: number;
-}
-
-// Draws all lines simultaneously from their start point outward.
-// All lines complete within `duration` seconds (longest line sets the pace).
-const DRAW_DURATION = 1.0; // seconds
-
-function AnimatedLines({
-  lines,
-  onComplete,
-  started,
-}: {
-  lines: LineData[];
-  onComplete: () => void;
-  started: boolean;
-}) {
-  const groupRef = useRef<THREE.Group>(null);
-  const geoRefs = useRef<THREE.BufferGeometry[]>([]);
-  const elapsed = useRef(0);
-  const done = useRef(false);
-  const onCompleteRef = useRef(onComplete);
-  useEffect(() => {
-    onCompleteRef.current = onComplete;
-  }, [onComplete]);
-
-  // Find longest line — that one takes exactly DRAW_DURATION, shorter ones finish sooner
-  const maxLength = useMemo(
-    () => Math.max(...lines.map((l) => l.length), 0.001),
-    [lines],
-  );
-
-  // Build Three.js objects once in an effect (avoids ref-during-render error)
-  const readyRef = useRef(false);
-  useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    // Clear previous children
-    while (group.children.length) group.remove(group.children[0]);
-    geoRefs.current = [];
-
-    lines.forEach((line) => {
-      const positions = new Float32Array([
-        line.start[0],
-        line.start[1],
-        line.start[2],
-        line.start[0],
-        line.start[1],
-        line.start[2],
-      ]);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geoRefs.current.push(geo);
-      const mat = new THREE.LineBasicMaterial({
-        color: "#ffffff",
-        transparent: true,
-        opacity: 0.5,
-      });
-      group.add(new THREE.Line(geo, mat));
-    });
-
-    readyRef.current = true;
-
-    return () => {
-      geoRefs.current.forEach((g) => g.dispose());
-    };
-  }, [lines]);
-
-  useFrame((_, delta) => {
-    if (done.current || !readyRef.current || !started) return;
-    elapsed.current += delta;
-
-    let allDone = true;
-
-    lines.forEach((line, i) => {
-      // Each line's speed = its length / DRAW_DURATION * (maxLength / line.length)
-      // Simplified: progress = elapsed / DRAW_DURATION * (maxLength / line.length)
-      // But we want ALL lines done by DRAW_DURATION, so:
-      // progress_i = elapsed / (DRAW_DURATION * line.length / maxLength)
-      const lineDuration = DRAW_DURATION * (line.length / maxLength);
-      const t = Math.min(1, elapsed.current / lineDuration);
-      if (t < 1) allDone = false;
-
-      const geo = geoRefs.current[i];
-      if (!geo) return;
-      const pos = geo.attributes.position.array as Float32Array;
-      pos[3] = line.start[0] + (line.end[0] - line.start[0]) * t;
-      pos[4] = line.start[1] + (line.end[1] - line.start[1]) * t;
-      pos[5] = line.start[2] + (line.end[2] - line.start[2]) * t;
-      geo.attributes.position.needsUpdate = true;
-    });
-
-    if (allDone) {
-      done.current = true;
-      onCompleteRef.current();
-    }
-  });
-
-  return <group ref={groupRef} />;
 }
 
 // Main scene component that renders the 3D embedding space
@@ -130,7 +26,6 @@ export default function Visualiser({ vocab, onLoaded, isFullyRevealed = false }:
 
   const {
     groupRef,
-    rotation,
     updateDynamicOffset,
     dynamicXOffset,
     dynamicYOffset,
@@ -144,62 +39,6 @@ export default function Visualiser({ vocab, onLoaded, isFullyRevealed = false }:
     handleTouchEnd,
     handleTouchCancel,
   } = useRotation(linesComplete);
-
-  const coords3d = useMemo(() => {
-    return [
-      [5.398126341474347, 12.104259447220764, 1.8080497581650483],
-      [-1.981195477859582, 6.763470758628738, 9.060538942506216],
-      [10.229667072486562, -0.15082564874835605, 0.2561293094734186],
-      [-8.230095896621705, 3.207715060996656, -1.898982044488417],
-      [4.982734172556226, -1.3711144563192816, 9.712204659786991],
-      [-1.8230601053545095, 4.463904107174396, -7.883693960037585],
-      [3.917340945751632, -7.609676182384553, 1.256398542081088],
-      [-3.937883504745913, 13.061277763883474, -0.6022948786244067],
-    ];
-  }, []);
-
-  const center = useMemo(() => {
-    if (!coords3d || coords3d.length === 0) {
-      return new THREE.Vector3(0, 0, 0);
-    }
-    let sumX = 0,
-      sumY = 0,
-      sumZ = 0;
-    for (const coord of coords3d) {
-      const [x, y, z] = coord;
-      sumX += x;
-      sumY += y;
-      sumZ += z;
-    }
-    const count = coords3d.length;
-    return new THREE.Vector3(sumX / count, sumY / count, sumZ / count);
-  }, [coords3d]);
-
-  // Precompute line data (centered coords + length)
-  const lineData = useMemo<LineData[]>(() => {
-    const result: LineData[] = [];
-    for (let i = 0; i < coords3d.length; i++) {
-      for (let j = i + 1; j < coords3d.length; j++) {
-        const [x1, y1, z1] = coords3d[i];
-        const [x2, y2, z2] = coords3d[j];
-        const start: [number, number, number] = [
-          x1 - center.x,
-          y1 - center.y,
-          z1 - center.z,
-        ];
-        const end: [number, number, number] = [
-          x2 - center.x,
-          y2 - center.y,
-          z2 - center.z,
-        ];
-        const length = Math.sqrt(
-          (x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2,
-        );
-        result.push({ start, end, length });
-      }
-    }
-    return result;
-  }, [coords3d, center]);
 
   const updateGroupPosition = useCallback(() => {
     if (!cameraRef.current || !canvasRef.current) return;
@@ -221,9 +60,11 @@ export default function Visualiser({ vocab, onLoaded, isFullyRevealed = false }:
       screenY = 63 + 96 * 2 + 450 + 40;
       setCameraZ(-70);
     } else {
-      screenX = canvasRect.width / 2;
+      // Phones: labels grow rightwards from each point, so shift the graph
+      // left and pull the camera back to keep long labels on screen.
+      screenX = canvasRect.width / 2 - 55;
       screenY = 63 + 96 * 2 + 450 + 10;
-      setCameraZ(-70);
+      setCameraZ(-88);
     }
 
     const pos = getTranslationToScreenPixel(
@@ -281,32 +122,16 @@ export default function Visualiser({ vocab, onLoaded, isFullyRevealed = false }:
       <group
         ref={groupRef}
         position={[dynamicXOffset, dynamicYOffset, dynamicZOffset]}
-        rotation={[rotation.x, rotation.y, 0]}
       >
         <SpaceGlows />
         <SpaceDust />
 
-        {/* Animated lines — drawn from endpoint to endpoint at constant speed */}
-        <AnimatedLines
-          lines={lineData}
+        {/* Neural-network web that morphs into the DSCubed logo when turned */}
+        <MorphNetwork
+          words={currentVocab}
           started={isFullyRevealed}
           onComplete={() => setLinesComplete(true)}
         />
-
-        {/* Word points — visible immediately */}
-        {coords3d.map(([x, y, z], i) => (
-          <WordPoint
-            key={`word-${i}`}
-            word={currentVocab[i]}
-            position={
-              [x - center.x, y - center.y, z - center.z] as [
-                number,
-                number,
-                number,
-              ]
-            }
-          />
-        ))}
       </group>
     </Canvas>
   );

@@ -6,7 +6,7 @@ const SpaceDust: React.FC = () => {
   return (
     <Sparkles
       count={200}
-      size={15}
+      size={6}
       speed={1}
       scale={[100, 100, 100]}
       color="#ffffff"

@@ -2,36 +2,54 @@ import { ArrowRightIcon } from "@heroicons/react/24/solid";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
+import { TIER_STYLES, type Tier } from "./tierStyles";
+import TierShimmer from "./TierShimmer";
 
 export default function SponsorCard({
   className,
   name,
   category,
-  color,
   image,
   link,
   filter = "",
+  tier = "partner",
 }: {
   className?: string;
   name: string;
   category: string;
-  color: string;
   image: string;
   link: string;
   filter: string;
+  tier?: Tier;
 }) {
+  const t = TIER_STYLES[tier];
   return (
     <div
       className={clsx(
-        "relative max-w-158 w-full aspect-video min-h-80 rounded-2xl overflow-hidden",
+        "group relative max-w-158 w-full aspect-video min-h-80 rounded-2xl overflow-hidden border border-transparent transition duration-300 hover:-translate-y-1 [box-shadow:var(--tier-rest)] hover:[box-shadow:var(--tier-glow)]",
         className,
       )}
-      style={{ backgroundColor: color }}
+      style={
+        {
+          background: `${t.fill} padding-box, ${t.border} border-box`,
+          "--tier-rest": t.rest,
+          "--tier-glow": t.glow,
+        } as React.CSSProperties
+      }
     >
-      <div className="absolute w-full flex justify-between gap-2 p-4">
+      {t.shimmer && <TierShimmer />}
+      {/* Soft sheen in the top corner, brighter on hover */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,0.10), transparent 55%)",
+        }}
+      />
+      <div className="absolute z-10 w-full flex justify-between gap-2 p-4">
         <div className="flex flex-col gap-1 my-auto">
           <h4 className="text-xl leading-tight text-text-primary">{name}</h4>
-          <p className="text-black/60 dark:text-white/60 leading-none text-lg">
+          <p className="leading-none text-lg" style={{ color: t.category }}>
             {category}
           </p>
         </div>
