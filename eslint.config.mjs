@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // recruitment_2027/ is a separate SvelteKit app with its own ESLint config.
+    "recruitment_2027/**",
   ]),
 ]);
 
