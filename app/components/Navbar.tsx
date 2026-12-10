@@ -118,7 +118,11 @@ export default function Navbar({
             <Link className="my-auto" href="/sponsors">
               Sponsors
             </Link>
-            <Link className="my-auto" href="https://recruitment.dscubed.org.au/">
+            <Link
+              className="my-auto"
+              href="https://recruitment.dscubed.org.au/"
+              target="_blank"
+            >
               Recruitment
             </Link>
             <Link
@@ -193,7 +197,11 @@ export default function Navbar({
           <Link className="p-4 border-b border-border" href="/sponsors">
             Sponsors
           </Link>
-          <Link className="p-4 border-b border-border" href="https://recruitment.dscubed.org.au/">
+          <Link
+            className="p-4 border-b border-border"
+            href="https://recruitment.dscubed.org.au/"
+            target="_blank"
+          >
             Recruitment
           </Link>
           <Link
