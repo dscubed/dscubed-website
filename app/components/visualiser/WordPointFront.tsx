@@ -18,8 +18,8 @@ const WordPoint: React.FC<WordPointProps> = ({ word, position, onSelect }) => {
       }}
     >
       <mesh>
-        <sphereGeometry args={[0.3, 32, 32]} />
-        <meshStandardMaterial color={"#ffffff"} transparent />
+        <sphereGeometry args={[0.2, 24, 24]} />
+        <meshBasicMaterial color={"#c4c9d2"} />
       </mesh>
       {/* Word label above the sphere */}
       <Html
@@ -27,7 +27,7 @@ const WordPoint: React.FC<WordPointProps> = ({ word, position, onSelect }) => {
         position={[0, 0.6, 0]}
       >
         <div
-          className="py-[0.5rem] px-[1rem] sm:py-[0.4rem] sm:px-[0.8rem] text-[1.2rem] sm:text[1.1rem] xs:text-[1rem] rounded-full"
+          className="py-[0.5rem] px-[1rem] sm:py-[0.4rem] sm:px-[0.8rem] text-[1.05rem] sm:text-[0.95rem] xs:text-[0.85rem] uppercase tracking-[0.03em] font-medium rounded-full"
           style={{
             backgroundColor: "rgba(255,255,255,0.05)",
             color: "white",

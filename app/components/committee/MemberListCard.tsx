@@ -53,10 +53,10 @@ export default function MemberListCard({
         )}
       </div>
       <div className="flex flex-col gap-0 truncate sm:text-center">
-        <h3 className="text-white text-base sm:text-sm font-medium font-inter truncate">
+        <h3 className="text-white text-base sm:text-sm font-medium font-sans truncate">
           {name}
         </h3>
-        <p className="text-[#8E9196] text-sm sm:text-xs font-inter truncate">
+        <p className="text-[#8E9196] text-sm sm:text-xs font-sans truncate">
           {computedRole}
         </p>
       </div>

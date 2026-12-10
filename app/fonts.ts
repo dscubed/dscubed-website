@@ -1,15 +1,14 @@
-import { Geist_Mono, Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist_Mono, Public_Sans, Roboto_Condensed } from "next/font/google";
 
-export const supreme = localFont({
-  src: "../public/fonts/Supreme-Variable.woff2",
-  variable: "--font-supreme",
+export const robotoCondensed = Roboto_Condensed({
+  subsets: ["latin"],
+  variable: "--font-roboto-condensed",
   display: "swap",
 });
 
-export const inter = Inter({
+export const publicSans = Public_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-public-sans",
 });
 
 export const geistMono = Geist_Mono({

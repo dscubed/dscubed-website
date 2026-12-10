@@ -13,19 +13,19 @@ import { useHomeLoader } from "./HomeLoaderContext";
 // Statistics (currently taken from old AboutSection)
 const stats = [
   {
-    value: 500,
+    value: 700,
     decimals: 0,
     suffix: "+",
-    description: "Number of current members in 2025.",
+    description: "Number of current members in 2026.",
   },
   {
-    value: 2.1,
+    value: 2.9,
     decimals: 1,
     suffix: "K+",
     description: "Followers on Instagram.",
   },
   {
-    value: 15,
+    value: 14,
     decimals: 0,
     suffix: "+",
     description: "Events held each semester.",

@@ -1,7 +1,7 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { geistMono, inter, supreme } from "@/app/fonts";
+import { geistMono, publicSans, robotoCondensed } from "@/app/fonts";
 import "@/app/styles/globals.css";
 import clsx from "clsx";
 
@@ -44,9 +44,9 @@ export default async function RootLayout({
       className={clsx(
         "dark",
         geistMono.variable,
-        inter.variable,
-        inter.className,
-        supreme.variable,
+        publicSans.variable,
+        publicSans.className,
+        robotoCondensed.variable,
       )}
     >
       <head>{/* <link rel="author" href="humans.txt" /> */}</head>

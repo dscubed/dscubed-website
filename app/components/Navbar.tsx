@@ -106,9 +106,6 @@ export default function Navbar({
             <Link className="my-auto" href="/committee">
               Committee
             </Link>
-            <Link className="my-auto" href="https://kaggle.dscubed.org.au/">
-              Competition
-            </Link>
             <Link className="my-auto" href="/projects">
               Projects
             </Link>
@@ -177,9 +174,6 @@ export default function Navbar({
           </Link>
           <Link className="p-4 border-b border-border" href="/committee">
             Committee
-          </Link>
-          <Link className="p-4 border-b border-border" href="/competitions">
-            Competition
           </Link>
           <Link className="p-4 border-b border-border" href="/projects">
             Projects

@@ -23,8 +23,6 @@ export default function useRotation(interactionEnabled = true) {
   const previousPosition = useRef<{ x: number; y: number } | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  // Expose rotation as state so the group re-renders
-  const [rotation, setRotation] = useState({ x: 0, y: 0 });
 
   // Dynamic position offsets (for layout positioning)
   const [dynamicXOffset, setDynamicXOffset] = useState(0);
@@ -63,8 +61,9 @@ export default function useRotation(interactionEnabled = true) {
     return () => window.removeEventListener("mousemove", onMouseMove);
   }, []);
 
-  // Auto-spin speed (radians per second) — only active on mobile
-  const AUTO_SPIN_SPEED = 0.05;
+  // Auto-spin speed (radians per second). Fast enough that the network turns
+  // through the network and cube looks.
+  const AUTO_SPIN_SPEED = 0.1;
 
   // Animation loop: lerp smoothCursor toward target, apply total rotation to group
   useEffect(() => {
@@ -80,8 +79,8 @@ export default function useRotation(interactionEnabled = true) {
       smoothCursor.current.y +=
         (cursorTarget.current.y - smoothCursor.current.y) * LERP_FACTOR;
 
-      // Slow autospin on mobile (< 1024px) when not dragging
-      if (window.innerWidth < 1024 && !isDragging.current && enabledRef.current) {
+      // Slow autospin on every screen size when not dragging
+      if (!isDragging.current && enabledRef.current) {
         dragRotation.current.y += AUTO_SPIN_SPEED * delta;
       }
 
@@ -93,7 +92,6 @@ export default function useRotation(interactionEnabled = true) {
         groupRef.current.rotation.y = totalY;
       }
 
-      setRotation({ x: totalX, y: totalY });
       rafId = requestAnimationFrame(tick);
     };
 
@@ -193,7 +191,6 @@ export default function useRotation(interactionEnabled = true) {
 
   return {
     groupRef,
-    rotation,
     updateDynamicOffset,
     dynamicXOffset,
     dynamicYOffset,

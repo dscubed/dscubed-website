@@ -9,7 +9,7 @@ export interface Sponsor {
 export const platinum = [
   {
     name: "IMC",
-    category: "Financial services",
+    category: "Market maker",
     image: "/sponsors/logos/imc.svg",
     link: "https://www.imc.com/ap",
   },
@@ -24,37 +24,49 @@ export const platinum = [
 export const gold = [
   {
     name: "Jane Street",
-    category: "Financial services",
+    category: "Quantitative trading",
     image: "/sponsors/logos/jane-street.png",
     link: "https://www.janestreet.com/",
   },
+  {
+    name: "Accenture",
+    category: "Consulting & technology",
+    image: "/sponsors/logos/accenture.png",
+    link: "https://www.accenture.com/au-en",
+  },
+];
+
+export const silver: Sponsor[] = [
+  {
+    name: "Sportsbet",
+    category: "Sports & racing betting",
+    image: "/sponsors/logos/sportsbet-logo.png",
+    link: "https://www.sportsbet.com.au/",
+  },
+];
+
+export const partners: Sponsor[] = [
+  {
+    name: "KBOX",
+    category: "Karaoke",
+    image: "/sponsors/logos/kbox.svg",
+    link: "https://kbox.com.au/",
+  },
+  {
+    name: "Tradermath",
+    category: "Trading education",
+    image: "/sponsors/logos/tradermath.svg",
+    link: "https://www.tradermath.org/",
+  },
+];
+
+export const past = [
   {
     name: "Ernst & Young",
     category: "Professional services",
     image: "/sponsors/logos/ey.svg",
     link: "https://www.ey.com/",
   },
-];
-
-export const silver = [
-  {
-    name: "Accenture",
-    category: "Professional services",
-    image: "/sponsors/logos/accenture.png",
-    link: "https://www.accenture.com/au-en",
-  },
-];
-
-export const partners = [
-  {
-    name: "Red Bull",
-    category: "Beverage",
-    image: "/sponsors/logos/redbull.svg",
-    link: "https://www.redbull.com/",
-  },
-];
-
-export const past = [
   {
     name: "Citadel",
     category: "Financial services",

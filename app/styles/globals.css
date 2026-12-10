@@ -68,8 +68,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-inter, system-ui);
-  --font-display: var(--font-supreme, system-ui);
+  --font-sans: var(--font-public-sans, system-ui);
+  --font-display: var(--font-roboto-condensed, system-ui);
   --font-mono: var(--font-geist-mono);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -82,6 +82,11 @@
 }
 
 @layer base {
+  /* Headings use the condensed display face site-wide. */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
   :root, .colors-light {
     --theme: rgb(110 162 228);
     --background-secondary: rgb(20 20 30);
