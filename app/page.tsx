@@ -2,6 +2,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import WhatWeDoSection from "@/app/components/home/WhatWeDoSection";
 import StatsSection from "@/app/components/home/StatsSection";
+import RecruitmentSection from "@/app/components/home/RecruitmentSection";
 import EventSection from "@/app/components/home/EventSection";
 import GallerySection from "@/app/components/home/GallerySection";
 import FAQSection from "@/app/components/home/FAQSection";
@@ -30,6 +31,8 @@ export default function Index() {
         {/* <ReasonsSection /> */}
         {/* <hr className="border-0 border-b border-border" /> */}
         {/* <FollowSection /> */}
+        <RecruitmentSection />
+        <hr className="border-0 border-b-2 border-border" />
         <EventSection />
         <hr className="border-0 border-b-2 border-border" />
         <GallerySection />
