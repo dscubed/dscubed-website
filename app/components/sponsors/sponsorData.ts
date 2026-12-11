@@ -61,7 +61,7 @@ export const partners: Sponsor[] = [
   {
     name: "Sulbing",
     category: "Korean Dessert Café",
-    image: "/sponsors/logos/sulbing-logo.png",
+    image: "/sponsors/logos/sulbing-cafe.png",
     link: "https://sulbingcafe.com.au/",
   },
 ];
