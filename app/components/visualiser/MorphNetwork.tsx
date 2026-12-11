@@ -179,7 +179,7 @@ function buildModel() {
 const MODEL = buildModel();
 
 // ─── Timeline ─────────────────────────────────────────────────────────────────
-const HOLD = { net: 7, cube: 5, logo: 5 };
+const HOLD = { net: 3.5, cube: 3.5, logo: 4.5 }; // short holds so visitors see the morph within seconds
 const T_NET_CUBE = 1.6;
 const T_CUBE_LOGO = 2.6;
 const T_LOGO_NET = 1.6;
