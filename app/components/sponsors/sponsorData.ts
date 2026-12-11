@@ -39,7 +39,7 @@ export const gold = [
 export const silver: Sponsor[] = [
   {
     name: "Sportsbet",
-    category: "Sports & Racing Betting",
+    category: "Wagering & Technology",
     image: "/sponsors/logos/sportsbet-logo.png",
     link: "https://www.sportsbet.com.au/",
   },
