@@ -85,6 +85,8 @@
   /* Headings use the condensed display face site-wide. */
   h1, h2, h3 {
     font-family: var(--font-display);
+    /* condensed caps set a touch tight; reads crisper at display sizes */
+    letter-spacing: -0.012em;
   }
 
   :root, .colors-light {
@@ -206,6 +208,8 @@
   body {
     background: var(--background);
     color: var(--foreground);
+    /* Public Sans is variable: 420 keeps light-on-dark text from looking thin */
+    font-weight: 420;
   }
 }
 
