@@ -58,6 +58,12 @@ export const partners: Sponsor[] = [
     image: "/sponsors/logos/tradermath.svg",
     link: "https://www.tradermath.org/",
   },
+  {
+    name: "Sulbing",
+    category: "Korean Dessert Café",
+    image: "/sponsors/logos/sulbing-logo.png",
+    link: "https://sulbingcafe.com.au/",
+  },
 ];
 
 export const past = [
