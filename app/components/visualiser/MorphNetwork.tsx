@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import WordPoint from "./WordPointFront";
-import { setTitlePhase } from "@/app/components/home/heroSync";
+import { resetTitlePhase, setTitlePhase } from "@/app/components/home/heroSync";
 
 type Vec3 = [number, number, number];
 
@@ -179,7 +179,7 @@ function buildModel() {
 const MODEL = buildModel();
 
 // ─── Timeline ─────────────────────────────────────────────────────────────────
-const HOLD = { net: 7, cube: 5, logo: 5 };
+const HOLD = { net: 3.5, cube: 3.5, logo: 4.5 }; // short holds so visitors see the morph within seconds
 const T_NET_CUBE = 1.6;
 const T_CUBE_LOGO = 2.6;
 const T_LOGO_NET = 1.6;
@@ -257,6 +257,11 @@ export default function MorphNetwork({
   const wordRefs = useRef<(THREE.Group | null)[]>([]);
   const elapsed = useRef(0);
   const done = useRef(false);
+  // Each visit starts the sequence fresh, title included.
+  useEffect(() => {
+    resetTitlePhase();
+    return resetTitlePhase;
+  }, []);
   const onCompleteRef = useRef(onComplete);
   useEffect(() => {
     onCompleteRef.current = onComplete;
