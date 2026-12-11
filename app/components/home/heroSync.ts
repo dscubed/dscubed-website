@@ -19,3 +19,10 @@ export function subscribeTitlePhase(l: (p: TitlePhase) => void) {
     listeners.delete(l);
   };
 }
+
+// Back to the start (full title, no highlight). Called whenever the hero
+// mounts or unmounts, so returning to the homepage replays from the top
+// instead of showing whatever phase was live when the visitor left.
+export function resetTitlePhase() {
+  setTitlePhase({ phase: 0, unfolding: false });
+}

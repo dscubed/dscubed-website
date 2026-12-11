@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { subscribeTitlePhase, type TitlePhase } from "./heroSync";
+import { resetTitlePhase, subscribeTitlePhase, type TitlePhase } from "./heroSync";
 
 // "Data Science Student Society" condenses into DS³ and unfolds again.
 // Every glyph is measured in both layouts and animated between them (FLIP), so
@@ -55,7 +55,10 @@ export default function HeroTitle({ active, className = "" }: { active: boolean;
   }, [measure]);
 
   // Driven by the hero graph's clock (see heroSync).
-  useEffect(() => subscribeTitlePhase(setSync), []);
+  useEffect(() => {
+    resetTitlePhase(); // a fresh visit starts from the full name
+    return subscribeTitlePhase(setSync);
+  }, []);
 
   const phase: Phase = reduce || !active ? 0 : sync.phase;
   const condensing = phase === 2;

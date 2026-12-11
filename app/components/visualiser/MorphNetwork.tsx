@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import WordPoint from "./WordPointFront";
-import { setTitlePhase } from "@/app/components/home/heroSync";
+import { resetTitlePhase, setTitlePhase } from "@/app/components/home/heroSync";
 
 type Vec3 = [number, number, number];
 
@@ -257,6 +257,11 @@ export default function MorphNetwork({
   const wordRefs = useRef<(THREE.Group | null)[]>([]);
   const elapsed = useRef(0);
   const done = useRef(false);
+  // Each visit starts the sequence fresh, title included.
+  useEffect(() => {
+    resetTitlePhase();
+    return resetTitlePhase;
+  }, []);
   const onCompleteRef = useRef(onComplete);
   useEffect(() => {
     onCompleteRef.current = onComplete;
